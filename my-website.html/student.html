@@ -427,6 +427,43 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
 });
 
 </script>
+<!-- DONATE - OMAR ACADEMY -->
+<div style="text-align:center; padding:25px; background:#f0fdf4; border-radius:15px; margin:20px;">
+  <h3 style="color:#14532d;">❤️ Support Omar Academy</h3>
+  <p>Help me make more FREE tutorials for students!</p>
+  
+  <p>Choose Amount:</p>
+  <button onclick="donateAmount(50)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">50 KES</button>
+  <button onclick="donateAmount(100)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">100 KES</button>
+  <button onclick="donateAmount(200)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">200 KES</button>
+  <button onclick="donateAmount(500)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">500 KES</button>
+
+  <div id="donateBox" style="display:none; margin-top:20px; background:white; padding:15px; border-radius:10px; border:2px dashed #22c55e;">
+    <p style="font-size:18px;"><b>Send To Pochi la Biashara:</b></p>
+    <p style="font-size:28px; font-weight:bold; color:#14532d; letter-spacing:1px;">0707076782</p>
+    <p><b>Amount:</b> <span id="donateAmt">100</span> KES</p>
+    <p style="text-align:left; line-height:1.8;">
+      1. Open M-Pesa<br>
+      2. Lipa na M-Pesa -> Pochi la Biashara<br>
+      3. Enter: <b>0707076782</b><br>
+      4. Enter Amount<br>
+      5. Enter M-Pesa PIN & Send
+    </p>
+    <a href="https://wa.me/254707076782?text=Hi%20Omar%2C%20I%20just%20donated%20for%20Omar%20Academy%20-%20Here%20is%20my%20screenshot" 
+       style="display:inline-block; background:#25D366; color:white; padding:12px 25px; border-radius:10px; text-decoration:none; font-weight:bold;">
+       ✅ I Sent - Send Screenshot on WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+function donateAmount(amount){
+  document.getElementById('donateAmt').innerText = amount;
+  document.getElementById('donateBox').style.display='block';
+  document.getElementById('donateBox').scrollIntoView({behavior:'smooth'});
+}
+</script>
+<!-- END DONATE -->
 
 </body>
 </html>

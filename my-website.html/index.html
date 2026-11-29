@@ -201,5 +201,49 @@ customerForm.addEventListener('submit', async (event) => {
   button.disabled = false;
 });
 </script>
+<!-- ===== OMAR - DONATE + REPAIR - COPY ALL TOGETHER ===== -->
+
+<!-- 1. DONATE - ACADEMY -->
+<div style="text-align:center; padding:25px; background:#f0fdf4; border-radius:15px; margin:20px;">
+  <h3 style="color:#14532d;">❤️ Support Omar Academy</h3>
+  <p>Help me make more FREE tutorials!</p>
+  <button onclick="donateAmount(50)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">50 KES</button>
+  <button onclick="donateAmount(100)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">100 KES</button>
+  <button onclick="donateAmount(200)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">200 KES</button>
+  <button onclick="donateAmount(500)" style="background:#14532d; color:white; padding:10px 20px; border:none; border-radius:8px; margin:5px; font-weight:bold;">500 KES</button>
+  <div id="donateBox" style="display:none; margin-top:20px; background:white; padding:15px; border-radius:10px; border:2px dashed #22c55e;">
+    <p><b>Send To Pochi la Biashara:</b></p>
+    <p style="font-size:28px; font-weight:bold; color:#14532d;">0707076782</p>
+    <p><b>Amount:</b> <span id="donateAmt">100</span> KES</p>
+    <p style="text-align:left; line-height:1.8;">1. M-Pesa > Lipa na M-Pesa<br>2. Pochi la Biashara > <b>0707076782</b><br>3. Amount & PIN & Send</p>
+    <a href="https://wa.me/254707076782?text=Hi%20Omar%2C%20I%20just%20donated" style="display:inline-block; background:#25D366; color:white; padding:12px 25px; border-radius:10px; text-decoration:none; font-weight:bold;">✅ I Sent - WhatsApp Screenshot</a>
+  </div>
+</div>
+
+<!-- 2. REPAIR DEPOSIT -->
+<div style="text-align:center; padding:25px; background:#fff7ed; border-radius:15px; margin:20px; border:2px solid #f97316;">
+  <h3 style="color:#9a3412;">🔧 Home Electronics Repair - Pay Deposit</h3>
+  <p>Pay 500 KES deposit to book your repair.</p>
+  <button onclick="showRepair()" style="background:#ea580c; color:white; padding:15px 30px; border:none; border-radius:10px; font-size:18px; font-weight:bold;">PAY 500 KES DEPOSIT</button>
+  <div id="repairBox" style="display:none; margin-top:20px; background:white; padding:15px; border-radius:10px;">
+    <p><b>Send To Pochi la Biashara:</b></p>
+    <p style="font-size:28px; font-weight:bold; color:#9a3412;">0707076782</p>
+    <p><b>Amount:</b> 500 KES</p>
+    <p style="text-align:left; line-height:1.8;">1. M-Pesa > Lipa na M-Pesa<br>2. Pochi la Biashara > <b>0707076782</b><br>3. Amount: <b>500</b> & PIN & Send</p>
+    <a href="https://wa.me/254707076782?text=Hi%20Omar%2C%20I%20paid%20500%20deposit%20for%20repair" style="display:inline-block; background:#25D366; color:white; padding:12px 25px; border-radius:10px; text-decoration:none; font-weight:bold;">✅ I Paid - WhatsApp Me</a>
+  </div>
+</div>
+
+<script>
+function donateAmount(amount){
+  document.getElementById('donateAmt').innerText = amount;
+  document.getElementById('donateBox').style.display='block';
+}
+function showRepair(){
+  document.getElementById('repairBox').style.display='block';
+}
+</script>
+
+<!-- ===== END ===== -->
 </body>
 </html>
