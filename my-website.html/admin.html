@@ -71,7 +71,14 @@
           <label for="courseDescription">Lesson Description</label>
           <textarea id="courseDescription" placeholder="Explain what students will learn..." required></textarea>
           <label for="youtubeUrl">YouTube Video Link</label>
-          <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+          <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
+<p style="font-size:13px; color:#64748b; margin:5px 0 0;">Leave empty if PDF only</p>
+
+<label for="pdfUrl">📚 PDF Notes Link (Google Drive Link)</label>
+<input type="url" id="pdfUrl" placeholder="https://drive.google.com/file/d/... Paste PDF link here">
+
+<label for="pdfTitle">PDF Button Name</label>
+<input type="text" id="pdfTitle" placeholder="Example: Electronics Notes - Lesson 1">
           <div class="check-row">
             <input type="checkbox" id="published" checked>
             <label for="published" style="margin:0;">Publish this lesson for students</label>
@@ -88,6 +95,7 @@
       </div>
     </section>
   </main>
+    <script type="module" src="firebase.js"></script>
   <script type="module" src="admin.js"></script>
 </body>
 </html>
