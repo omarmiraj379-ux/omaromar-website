@@ -55,7 +55,25 @@
   border: none;
   border-radius: 10px;
 }
-
+.lesson-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 25px;
+}
+.pdf-btn {
+  display: inline-block;
+  background: #DC2626;
+  color: white !important;
+  padding: 13px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 15px;
+  font-size: 15px;
+}
+.pdf-btn:hover { background: #B91C1C; }
     h2 {
       color: #17365d;
       text-align: center;
@@ -106,11 +124,30 @@
       display: none;
     }
 
-    a {
+        a {
       color: #1756a9;
       text-decoration: none;
     }
-  </style>
+
+    .lesson-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 25px;
+    }
+    .pdf-btn {
+      display: inline-block;
+      background: #DC2626;
+      color: white !important;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+  </style>   
 </head>
 
 <body>
@@ -245,57 +282,69 @@ const dashboardSection =
 
 const message =
   document.getElementById("message");
- // LOAD PUBLISHED LESSONS
+  // LOAD PUBLISHED LESSONS
 async function loadStudentLessons() {
   const lessonsContainer = document.getElementById("studentLessons");
-
   lessonsContainer.textContent = "Loading lessons...";
-
   try {
     const lessonsQuery = query(
       collection(db, "courses"),
       where("published", "==", true)
     );
-
     const snapshot = await getDocs(lessonsQuery);
-
     lessonsContainer.innerHTML = "";
-
     if (snapshot.empty) {
       lessonsContainer.textContent = "No published lessons available yet.";
       return;
     }
-
     snapshot.forEach((lessonDoc) => {
       const lesson = lessonDoc.data();
-
       const lessonCard = document.createElement("div");
       lessonCard.className = "lesson-card";
-
       const title = document.createElement("h3");
       title.textContent = lesson.title || "Untitled lesson";
-
       const description = document.createElement("p");
       description.textContent = lesson.description || "";
-
       const video = document.createElement("iframe");
       video.width = "100%";
       video.height = "250";
-      video.src = "https://www.youtube-nocookie.com/embed/" +
-        getYouTubeId(lesson.youtubeId);
+      video.src = "https://www.youtube-nocookie.com/embed/" + getYouTubeId(lesson.youtubeId);
       video.title = lesson.title || "Electronics lesson";
       video.allowFullscreen = true;
-
       lessonCard.append(title, description, video);
+
+      // PDF BUTTON AT BOTTOM
+      const pdfRaw = lesson.pdfUrl || lesson.pdfLink || lesson.pdf || "";
+      if (pdfRaw) {
+        const pdfLink = getDriveViewLink(pdfRaw);
+        const pdfBtn = document.createElement("a");
+        pdfBtn.href = pdfLink;
+        pdfBtn.target = "_blank";
+        pdfBtn.rel = "noopener noreferrer";
+        pdfBtn.className = "pdf-btn";
+        pdfBtn.textContent = "📄 Download PDF";
+        lessonCard.appendChild(pdfBtn);
+      }
       lessonsContainer.appendChild(lessonCard);
     });
-
   } catch (error) {
     console.error("Lesson loading error:", error);
     lessonsContainer.textContent = "Unable to load lessons: " + error.message;
   }
 }
 
+// CONVERT ANY DRIVE LINK TO CORRECT /view LINK - Fixes 404!
+function getDriveViewLink(value) {
+  if (!value) return "";
+  if (/^[A-Za-z0-9_-]{20,}$/.test(value)) {
+    return "https://drive.google.com/file/d/" + value + "/view";
+  }
+  const match = value.match(/\/d\/([A-Za-z0-9_-]+)/);
+  if (match) {
+    return "https://drive.google.com/file/d/" + match[1] + "/view";
+  }
+  return value;
+}
 // EXTRACT YOUTUBE VIDEO ID
 function getYouTubeId(value) {
   if (!value) return "";
