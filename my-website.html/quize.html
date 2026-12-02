@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Omar Academy Quiz</title>
+<style>
+body { background: #007bff; font-family: Arial; text-align: center; padding: 20px; margin: 0; overflow-x: hidden; }
+.logo { color: white; font-size: 28px; font-weight: bold; }
+.subtitle { color: white; margin-bottom: 20px; }
+.card { background: white; max-width: 500px; margin: 0 auto; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+.score { color: #007bff; font-weight: bold; }
+button { width: 100%; padding: 12px; margin: 6px 0; font-size: 16px; border: 2px solid #007bff; background: white; color: #007bff; border-radius: 8px; cursor: pointer; }
+button:hover { background: #007bff; color: white; }
+.next-btn { background: #007bff; color: white; font-weight: bold; margin-top: 15px; }
+.try-btn { background: #ff8800; color: white; font-weight: bold; border: 2px solid #ff8800; margin-top: 10px; display: none; }
+.try-btn:hover { background: #e67e00; }
+.subscribe-btn { display: inline-block; background: #FF0000; color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 20px; }
+#result { min-height: 25px; font-weight: bold; }
+.celebration { display: none; background: #fff3cd; border: 2px dashed #ffc107; padding: 15px; border-radius: 12px; margin-top: 15px; }
+.celebration h2 { color: #ff8800; margin: 5px; }
+.confetti { position: fixed; top: -10px; font-size: 25px; animation: fall 3s linear forwards; z-index: 999; }
+@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div class="logo">⚡ OMAR ACADEMY</div>
+<div class="subtitle">General Quiz - All Lessons</div>
+
+<div class="card">
+  <div class="score">Score: <span id="score">0</span> / 3</div>
+  <h3 id="question">What does a Resistor do?</h3>
+  <div id="options"></div>
+  <div id="result"></div>
+
+  <div id="celebration" class="celebration">
+    <h2>🎉🎊 100% PERFECT! 🎊🎉</h2>
+    <p><b>You are a STAR! 🌟</b><br>You got ALL Correct!</p>
+  </div>
+
+  <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question ➡️</button>
+  <button class="try-btn" id="tryBtn" onclick="tryAgain()">🔄 TRY AGAIN</button>
+</div>
+
+<br>
+<a href="student.html" style="display:inline-block; background:white; color:#007bff; padding:10px 20px; border-radius:25px; text-decoration:none; font-weight:bold;">⬅️ Back to Student Dashboard</a>
+<br>
+<a class="subscribe-btn" href="https://youtube.com/@omarmohamed-ej5ek" target="_blank">🔴 SUBSCRIBE on YouTube</a>
+<p style="color:white; font-size:13px;">For PDF Notes - M-Pesa: 0707076782</p>
+
+<script>
+let questions = [
+  { q: "What does a Resistor do?", options: ["Stores Power", "Resists Current", "Makes Light"], correct: 1 },
+  { q: "What does a Capacitor do?", options: ["Stores Charge", "Makes Sound", "Cools Circuit"], correct: 0 },
+  { q: "What is the unit of Resistance?", options: ["Volt", "Ohm", "Amp"], correct: 1 }
+];
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  document.getElementById('question').innerText = questions[current].q;
+  document.getElementById('result').innerText = "";
+  let html = "";
+  questions[current].options.forEach((opt, i) => {
+    html += `<button onclick="check(${i})">${opt}</button>`;
+  });
+  document.getElementById('options').innerHTML = html;
+}
+
+function check(i) {
+  if (i === questions[current].correct) {
+    document.getElementById('result').innerText = "✅ Correct! Well Done!";
+    document.getElementById('result').style.color = "green";
+    score++;
+    document.getElementById('score').innerText = score;
+  } else {
+    document.getElementById('result').innerText = "❌ Wrong! Try Next One!";
+    document.getElementById('result').style.color = "red";
+  }
+}
+
+function celebrate() {
+  document.getElementById('celebration').style.display = "block";
+  let emojis = ["🎉","🎊","⭐","🏆","💯","✨","🎈"];
+  for(let k=0; k<60; k++) {
+    let c = document.createElement('div');
+    c.className = 'confetti';
+    c.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left = Math.random()*100 + "vw";
+    c.style.animationDelay = (Math.random()*1) + "s";
+    document.body.appendChild(c);
+    setTimeout(()=> c.remove(), 4000);
+  }
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    if (score === 3) {
+      document.getElementById('question').innerText = "🎉 100% - PERFECT SCORE!";
+      celebrate();
+      document.getElementById('nextBtn').style.display = "none";
+      document.getElementById('tryBtn').style.display = "none";
+    } else {
+      document.getElementById('question').innerText = "Finished! Your Score: " + score + " / 3 - You Can Do Better!";
+      document.getElementById('nextBtn').style.display = "none";
+      document.getElementById('tryBtn').style.display = "block";
+    }
+    document.getElementById('options').innerHTML = "";
+    document.getElementById('result').innerText = "";
+  } else {
+    showQuestion();
+  }
+}
+
+function tryAgain() {
+  current = 0;
+  score = 0;
+  document.getElementById('score').innerText = "0";
+  document.getElementById('celebration').style.display = "none";
+  document.getElementById('tryBtn').style.display = "none";
+  document.getElementById('nextBtn').style.display = "block";
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
