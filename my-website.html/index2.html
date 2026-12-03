@@ -13,7 +13,45 @@
 </head>
 
 <body>
+  <style>
+.menu-btn { position: fixed; top: 80px; left: 12px; background: white; color: #007bff; font-size: 14px; font-weight: bold; border: none; padding: 5px 9px; border-radius: 6px; cursor: pointer; z-index: 1000; box-shadow: 0 1px 5px rgba(0,0,0,0.2); }
+.menu-box { display: none; position: fixed; top: 115px; left: 12px; background: white; width: 200px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 1000; overflow: hidden; text-align: left; }
+.menu-box a { display: block; padding: 14px 18px; color: #333; text-decoration: none; font-weight: bold; border-bottom: 1px solid #eee; font-size: 16px; }
+.menu-box a:hover { background: #007bff; color: white; }
+</style>
 
+<button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
+
+<div id="menuBox" class="menu-box">
+  <a href="index.html">🏠 Home</a>
+  <a href="index2.html">🎓 Academy</a>
+  <a href="quize.html">📝 General Quiz</a>
+  <a href="student.html">🔐 Login</a>
+  <a href="admin.html">👑 Admin</a>
+  <a href="#" onclick="goDonate(); return false;">💰 Donate</a>
+  <a href="#" onclick="goRepair(); return false;">💳 Deposit / Repair</a>
+  <a href="https://youtube.com/@omarmohamed-ej5ek" target="_blank">🔴 YouTube</a>
+  <a href="https://wa.me/254707076782" target="_blank">💬 WhatsApp</a>
+</div>
+
+<script>
+function toggleMenu() {
+  var box = document.getElementById('menuBox');
+  if (box.style.display === 'block') {
+    box.style.display = 'none';
+  } else {
+    box.style.display = 'block';
+  }
+}
+// Close menu when click outside
+document.addEventListener('click', function(e) {
+  var box = document.getElementById('menuBox');
+  var btn = document.querySelector('.menu-btn');
+  if (!box.contains(e.target) && !btn.contains(e.target)) {
+    box.style.display = 'none';
+  }
+});
+</script>
 <header class="site-header">
   <nav class="container nav">
     <a class="logo" href="#home">OMAROMAR<span>.</span></a>
@@ -374,5 +412,45 @@ function donateAmount(amount){
    <a href="https://drive.google.com/file/d/1nJQNV7LBhOztz-o7sA4QbepLlp2yfi0Y/view" target="_blank" rel="noopener noreferrer" style="background:#14532d; color:white; padding:12px 25px; border-radius:25px; text-decoration:none; display:inline-block;">📝 Download Lesson Notes</a>
 </div>
 </div>
+<script>
+function goDonate() {
+  var menu = document.getElementById('menuBox');
+  if (menu) menu.style.display = 'none';
+  var d = document.getElementById('donateBox');
+  if (!d) { alert('No donateBox in index.html!'); return; }
+  d.style.display = 'block';
+  d.style.visibility = 'visible';
+  var p = d.parentElement;
+  while (p) {
+    if (p.style.display == 'none') p.style.display = 'block';
+    p = p.parentElement;
+  }
+  var r = document.getElementById('repairBox');
+  if (r) r.style.display = 'none';
+  setTimeout(function(){
+    d.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }, 150);
+}
+function goRepair() {
+  var menu = document.getElementById('menuBox');
+  if (menu) menu.style.display = 'none';
+  var r = document.getElementById('repairBox');
+  if (!r) { alert('No repairBox in index.html!'); return; }
+  r.style.display = 'block';
+  r.style.visibility = 'visible';
+  var p = r.parentElement;
+  while (p) {
+    if (p.style.display == 'none') p.style.display = 'block';
+    p = p.parentElement;
+  }
+  var d = document.getElementById('donateBox');
+  if (d) d.style.display = 'none';
+  setTimeout(function(){
+    r.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }, 150);
+}
+</script>
+</body>
+
 </body>
 </html>
